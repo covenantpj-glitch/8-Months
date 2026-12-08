@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#321c20">
+<title>Eight Months With You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Caveat:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#49352f;--muted:#8d7667;--paper:#f8f0e2;--paper2:#f0e3ce;
+  --wine:#702d3d;--wine2:#4b1d2a;--rose:#c99491;--gold:#b8955c;
+  --pw:min(42vw,440px);--ph:calc(var(--pw)*1.39);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%}
+body{
+  min-height:100svh;overflow:hidden;display:grid;place-items:center;
+  color:var(--ink);font-family:Lora,Georgia,serif;
+  background:radial-gradient(ellipse at 50% 42%,#735347 0%,#422c27 54%,#211519 100%);
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit}
+#scene{width:100%;height:100svh;display:grid;place-items:center;padding:24px 20px 84px;perspective:2400px}
+#book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 28px 24px #10090b88)}
+#book.closed{width:var(--pw);transform:translateX(calc(var(--pw)*.5))}
+#book.mobile{width:var(--pw)}
+#book.mobile.closed{transform:none}
+#book:after{content:"";position:absolute;z-index:-2;left:4%;right:4%;bottom:-4%;height:7%;background:#10090b99;filter:blur(18px);border-radius:50%}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.22,.68,.12,1);cursor:pointer}
+#book.mobile .leaf{left:0;width:100%}
+.leaf.turned{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:
+  linear-gradient(90deg,#6b503015 0,transparent 7%),
+  repeating-linear-gradient(0deg,#8b6a4208 0 1px,transparent 1px 4px),
+  linear-gradient(110deg,var(--paper),var(--paper2));
+ border:1px solid #d8c8ae;box-shadow:inset -5px 0 12px #62452a12}
+.front{border-radius:2px 7px 7px 2px}
+.back{transform:rotateY(180deg);border-radius:7px 2px 2px 7px;background:
+ linear-gradient(270deg,#6b503015 0,transparent 7%),
+ repeating-linear-gradient(0deg,#8b6a4208 0 1px,transparent 1px 4px),
+ linear-gradient(110deg,var(--paper),var(--paper2))}
+#book.mobile .back{display:none}
+.cover{background:
+ repeating-linear-gradient(35deg,#ffffff08 0 1px,transparent 1px 4px),
+ linear-gradient(135deg,#843c4d 0%,#682b3b 48%,#481b29 100%);
+ color:#ead8b2;border:2px solid #3d1722;box-shadow:inset 0 0 0 7px #6c2c3d,inset 0 0 0 8px #c1a06a,inset 12px 0 22px #210c14}
+.cover:before{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;background:linear-gradient(90deg,#32121c,#7d3a4b,#3a1520);box-shadow:3px 0 8px #210d1688}
+.cover-inner{position:absolute;inset:7%;border:1px solid #c5a36d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9%;gap:clamp(8px,2vh,20px)}
+.cover-kicker{font:500 .62rem Lora,serif;letter-spacing:.25em;text-transform:uppercase;color:#e2c99a}
+.cover h1{font:500 clamp(2rem,4.2vw,3.5rem)/.96 "Cormorant Garamond",serif;letter-spacing:.075em;margin:0;text-shadow:0 2px 4px #210d1677}
+.cover-sub{font:italic clamp(.9rem,1.5vw,1.15rem) "Cormorant Garamond",serif;color:#ead9bb}
+.ornament{color:#d2b27c;font-size:1.5rem}
+.open-hint{font:500 .58rem Lora,serif;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:12px;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.page{height:100%;padding:9% 9% 12%;display:flex;flex-direction:column;gap:.72em;position:relative;line-height:1.56;font-size:clamp(10px,1.08vw,15px);overflow:hidden}
+.page h2{font:600 clamp(1.35rem,2.1vw,2rem)/1.05 "Cormorant Garamond",serif;color:var(--wine);margin:0 0 .15em}
+.page h3{font:500 clamp(1.05rem,1.55vw,1.35rem)/1.1 "Cormorant Garamond",serif;color:var(--wine);margin:0}
+.page p{margin:0}
+.page .eyebrow{font:500 .66em Lora,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.page .hand{font:500 1.35em/1.1 Caveat,cursive;color:#9b625d}
+.page .signature{font:500 1.6em Caveat,cursive;color:var(--wine);text-align:right;margin-top:auto}
+.page-number{position:absolute;bottom:5%;left:0;right:0;text-align:center;font:italic .65em Lora,serif;color:#a28c72}
+.center-page{margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1em;width:100%}
+.center-page h2{font-size:clamp(1.8rem,3vw,2.8rem)}
+.rule{width:42px;border:0;border-top:1px solid var(--gold);margin:.2em auto}
+.flower{font-size:1.8rem;color:var(--rose)}
+.contents{padding-left:1.4em;display:flex;flex-direction:column;gap:.65em;font:500 1.12em "Cormorant Garamond",serif}
+.contents li{padding-left:.25em}
+.contents li::marker{color:var(--gold)}
+.note{background:#fffaf0;border:1px solid #e0cfb1;padding:1em;box-shadow:0 4px 12px #513c2510;font:1.2em/1.35 Caveat,cursive;color:#765044;transform:rotate(-.7deg)}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;align-items:center;margin:auto 0}
+.polaroid{background:#fffdf7;padding:.5em .5em .35em;box-shadow:0 5px 14px #5b463222;transform:rotate(var(--tilt));min-width:0}
+.photo-slot{width:100%;aspect-ratio:1;background:linear-gradient(145deg,#e8d8c4,#d8c4ad);display:flex;align-items:center;justify-content:center;text-align:center;color:#947b65;font:500 .8em Lora,serif;overflow:hidden}
+.photo-slot img{width:100%;height:100%;object-fit:cover}
+.polaroid figcaption{text-align:center;font:1.05em Caveat,cursive;color:#76534a;padding-top:.35em}
+.photo-single{width:76%;margin:auto}
+.photo-single .photo-slot{aspect-ratio:4/5}
+.screenshot-slot{aspect-ratio:3/4!important;background:#171717}
+.screenshot-slot img{object-fit:contain!important}
+.envelope-wrap{display:flex;flex-direction:column;align-items:center;gap:.7em;margin:auto 0}
+.envelope{width:74%;height:7.2em;position:relative;background:#e6d5b7;border:1px solid #c4a978;box-shadow:0 6px 14px #5b463222;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#c6ae86 50%,transparent 51%),linear-gradient(215deg,transparent 49%,#d0b992 50%,transparent 51%)}
+.flap{position:absolute;inset:0 0 auto;height:60%;background:#d7c19a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
+.envelope.open .flap{transform:rotateX(180deg)}
+.seal{z-index:3;color:var(--wine);font-size:1.4em}
+.hidden-letter{max-height:0;opacity:0;overflow:hidden;transition:max-height .9s,opacity .7s;padding:0 1em;background:#fffaf0;border:0 solid #e0cfb1;font:1.3em/1.35 Caveat,cursive;color:#765044;text-align:center}
+.hidden-letter.show{max-height:180px;opacity:1;padding:.8em 1em;border-width:1px}
+.footer-line{margin-top:auto;border-top:1px solid #cbb994;padding-top:.5em;font:italic .8em "Cormorant Garamond",serif;color:#9b8067;text-align:center}
+#controls{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;color:#e6d5b7;font:12px Lora,serif;z-index:200}
+.control{width:42px;height:42px;border:1px solid #d8c49a66;border-radius:50%;background:#24151955;color:#f0dfbf;font-size:22px;cursor:pointer;backdrop-filter:blur(8px)}
+.control:disabled{opacity:.25;cursor:default}
+#counter{min-width:92px;text-align:center;letter-spacing:.08em}
+#progress{position:fixed;bottom:0;left:0;height:3px;background:var(--gold);width:0;transition:width .6s;z-index:210}
+#music-panel{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;display:flex;gap:8px;align-items:center;z-index:220;color:#ead9bb}
+#music{width:38px;height:38px;border-radius:50%;border:1px solid #d8c49a66;background:#24151955;color:#f0dfbf;cursor:pointer}
+#volume{width:65px;accent-color:var(--gold)}
+#closing{position:fixed;bottom:78px;left:0;right:0;text-align:center;color:#ead9bb;font:italic clamp(1.3rem,2vw,1.8rem) "Cormorant Garamond",serif;opacity:0;pointer-events:none;transition:opacity 2s}
+#closing.visible{opacity:1}
+#help{position:fixed;top:16px;left:16px;color:#e8d9bb99;font:10px Lora,serif;letter-spacing:.08em;z-index:100}
+@media(max-width:699px){
+ :root{--pw:min(82vw,390px);--ph:calc(var(--pw)*1.43)}
+ #scene{padding:38px 12px 92px}
+ #book{width:var(--pw)}
+ #book.closed{transform:none}
+ .page{padding:9% 9% 13%;font-size:clamp(12px,3.2vw,15px);gap:.8em}
+ .page h2{font-size:clamp(1.6rem,7vw,2.15rem)}
+ .page h3{font-size:1.3rem}
+ .cover h1{font-size:clamp(2.1rem,9vw,3rem)}
+ #help{top:auto;bottom:68px;left:0;right:0;text-align:center}
+ #volume{width:48px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="help">TURN THE PAGE · TAP THE RIGHT EDGE OR SWIPE</div>
+<div id="scene"><div id="book" class="closed" aria-label="Eight Months With You interactive book"></div></div>
+<div id="music-panel"><input id="volume" type="range" min="0" max="1" step=".05" value=".55" aria-label="Music volume"><button id="music" title="Play or pause music" aria-label="Play music">♪</button></div>
+<div id="controls"><button class="control" id="prev" aria-label="Previous page">‹</button><span id="counter">COVER</span><button class="control" id="next" aria-label="Next page">›</button></div>
+<div id="closing"></div><div id="progress"></div>
+<script>
+/* =========================================================
+   PERSONALISE THIS BOOK
+   Replace the bracketed photo paths with your own image files.
+   Keep this file and your photos in the same folder, e.g.
+   photos/photo-1.jpg, then use that path in src.
+   ========================================================= */
+const BOOK = {
+  herName: "Thatohatsi",
+  yourName: "Covenant",
+  anniversary: "07 APRIL — 07 DECEMBER",
+  title: "EIGHT<br>MONTHS<br>WITH YOU",
+  subtitle: "A little collection of us.",
+  dedication: "For the girl who became such a special part of my days.",
+  closing: "Eight months down. So much more life to share.",
+  musicFile: "", // Optional: "music/song.mp3". Music never autoplays.
+  chapters: [
+    {title:"The Beginning", subtitle:"Where our story started", pages:[
+      {heading:"7 April", paragraphs:[
+        "I still think about the fact that this all started on 7 April. Somehow, a conversation became a routine, a routine became something I looked forward to, and you became someone I could not imagine simply going a day without.",
+        "I do not want to pretend I remember every tiny detail perfectly. What I do know is that somewhere along the way, you stopped being just a girl I was talking to and became my girl.",
+        "Eight months later, I am glad we gave this a chance."
+      ],hand:"Look at us, eight months later."},
+      {envelope:"A little note from me",message:"If I could revisit the beginning, I would still want to discover you. I would still want to hear your voice, learn your little ways and see where this could take us."}
+    ]},
+    {title:"Getting to Know You",subtitle:"The little things that became familiar",pages:[
+      {heading:"A person of your own",paragraphs:[
+        "One of my favourite parts of loving you has been getting to know the person behind the screen. Your moods, your humour, your voice, the things that excite you and the little details that make you you.",
+        "I love that there is always more to learn. Even after eight months, I am still discovering things about you, and I hope I never lose that curiosity."
+      ],hand:"I am still learning you."},
+      {heading:"The everyday things",paragraphs:[
+        "It is not only the big romantic moments that stay with me. It is the ordinary conversations, the random updates, the times we have nothing important to say but still want each other's company.",
+        "Those little moments have become part of my life. I hope you know that they matter to me."
+      ]}
+    ]},
+    {title:"My Favourite Girl",subtitle:"A few things I hope you never forget",pages:[
+      {heading:"Things I adore about you",list:[
+        "The sound of your voice, especially when we are just talking.",
+        "The little pieces of your day you choose to share with me.",
+        "Your ability to make an ordinary moment feel like our moment.",
+        "The person you are when you are simply being yourself.",
+        "The fact that there is still so much of you I get to discover."
+      ],hand:"And yes, there are a thousand more."},
+      {envelope:"Open when you need reminding",message:"You are loved on the normal days too. Not only when everything is perfect, not only when you are dressed up or in a good mood. You, as you are, matter to me."}
+    ]},
+    {title:"Miles Between Us",subtitle:"Close, even when the map says otherwise",pages:[
+      {heading:"A screen between us",paragraphs:[
+        "Long distance is not always kind. There are days when I wish I could just show up, hold your hand, give you a hug or sit beside you without having to plan a whole journey.",
+        "But we have found little ways to make the distance feel smaller. The calls, the late nights, falling asleep while we are still connected and hearing your voice at the end of a long day.",
+        "Sometimes it is just knowing you are there. And that means more than I can properly explain."
+      ],hand:"One day, no screen between us."},
+      {heading:"The firsts still waiting",paragraphs:[
+        "I think about the first time I get to hug you properly. The first kiss. Holding your hand while we walk somewhere. Sitting across from you at a table and not having to say goodbye through a phone.",
+        "I look forward to the big moments, but I think I look forward just as much to the ordinary ones. Being in the same place, doing absolutely nothing, and being happy that you are there."
+      ]}
+    ]},
+    {title:"Our Little World",subtitle:"The moments only we can explain",pages:[
+      {heading:"A place made of little things",paragraphs:[
+        "We have our own little world made up of calls, messages, jokes, random updates and moments that probably would not mean much to anyone else.",
+        "I want to keep those things. The funny screenshots, the pictures, the conversations I go back to and the small memories that remind me that this is ours."
+      ],hand:"Some things are special because they are ours."},
+      {photos:[
+        {src:"assets/photo-1.jpg",caption:"My favourite version of you"},
+        {src:"assets/photo-2.jpg",caption:"An elegant lady"},
+        {src:"assets/photo-3.jpg",caption:"You, dressing up just to hang out"},
+        {src:"assets/photo-4.jpg",caption:"The first picture you sent me when we started dating"}
+      ]},
+      {heading:"A message worth keeping",paragraphs:[
+        "One of my favourite things you've ever said to me. Sometimes I wonder if you realise how much it means to hear you see me this way."
+      ],photo:{src:"assets/favourite-message.jpg",caption:"Your words have stayed with me."}}
+    ]},
+    {title:"Through It All",subtitle:"Real, imperfect and still growing",pages:[
+      {heading:"Not every page is easy",paragraphs:[
+        "I would be lying if I said every moment has been easy. We have had misunderstandings, difficult conversations and days when we have not understood each other the way we wanted to.",
+        "I know I have things to learn too. I can be in my head, I can overthink, and sometimes the way I feel comes out differently from how I mean it. I do not want to pretend I get everything right.",
+        "But I do not want our story to be measured only by the hard moments. There has been laughter, affection, comfort and so many reasons I have been happy to call you mine."
+      ]},
+      {heading:"What I want us to keep learning",paragraphs:[
+        "I want us to keep getting better at hearing each other, being honest with each other and showing love in ways the other person can actually feel.",
+        "I do not expect us to be perfect. I want something real, where we can be ourselves, own our mistakes and still make room for the good.",
+        "Thank you for the beautiful moments we have had. I hope we make many more."
+      ],hand:"Still growing. Still learning."}
+    ]},
+    {title:"Still Choosing You",subtitle:"A letter from me to you",pages:[
+      {heading:"Dear Thatohatsi,",paragraphs:[
+        "Eight months. When I stop and think about it, I realise how much space you have made in my life. You are someone I want to tell things to, someone I look forward to hearing from and someone I imagine beside me when I think about the things I still want to experience.",
+        "I know distance makes some things harder. I know we have not had the chance to do all the things we talk about doing. But what we have shared still matters to me. The calls, the late nights, the laughter, the little check-ins and even the moments that taught us something about each other.",
+        "I am not writing this because I think we have a perfect relationship. I am writing it because you are important to me, because I appreciate the place you have in my life, and because I want to keep making memories with you.",
+        "I hope you never doubt that you deserve to feel loved, appreciated and considered. I want my actions to keep showing you that, not just my words."
+      ],signature:true},
+      {envelope:"One more thing",message:"If I had to choose one thing for this anniversary, it would be the chance to be next to you. No phone, no distance, no countdown. Just us."}
+    ]},
+    {title:"What's Yet to Come",subtitle:"There is still so much life ahead of us",pages:[
+      {heading:"Things I cannot wait for",list:[
+        "Our first proper hug.",
+        "Our first kiss.",
+        "Holding your hand without a screen between us.",
+        "Going on dates and taking pictures together.",
+        "Falling asleep beside each other.",
+        "Sharing ordinary days in the same place.",
+        "Making memories we can look back on in person."
+      ],hand:"I hope we get to collect them all."},
+      {heading:"The ordinary things",paragraphs:[
+        "I want the simple things with you. Walking around, getting something to eat, laughing at something silly, sitting together when neither of us has much to say.",
+        "I want the kind of memories that do not need a special occasion. The ones where the best part of the day is simply that we got to spend it together."
+      ]}
+    ]},
+    {title:"To Be Continued…",subtitle:"This is not the last page",pages:[
+      {heading:"Eight months, and counting",paragraphs:[
+        "Thank you for being part of these eight months. Thank you for the moments that made me smile, the conversations that kept me company and the memories we have made from two different places.",
+        "I do not know every detail of what the future holds. I do know that there are still places I want to go with you, things I want to do with you and so many moments I hope we get to share.",
+        "So this is not a goodbye, and it is not the end of our story. It is just one little book about the part we have lived so far."
+      ],signature:true,hand:"Happy eight months, my girl."}
+    ]}
+  ]
+};
+
+/* Book rendering and page engine */
+const book=document.querySelector("#book"),counter=document.querySelector("#counter");
+const prev=document.querySelector("#prev"),next=document.querySelector("#next");
+const progress=document.querySelector("#progress"),closing=document.querySelector("#closing");
+let mobile=false,leaves=[],step=0,maxStep=0,resizeTimer;
+const flower='<div class="flower" aria-hidden="true">❦</div>';
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function photoMarkup(p,single=false){
+ const src=p.src?`<img loading="lazy" src="${escapeHTML(p.src)}" alt="${escapeHTML(p.caption||"Memory")}" onerror="this.parentElement.innerHTML='Add your photo here'">`:"Add your photo here";
+ return `<figure class="polaroid ${single?"photo-single":""}" style="--tilt:${single?"-1deg":(["-1.8deg","1.2deg","-0.8deg","1.7deg"][Math.abs(p.caption||"").length%4])}"><div class="photo-slot">${src}</div><figcaption>${escapeHTML(p.caption||"A memory")}</figcaption></figure>`;
+}
+function renderPage(data,num){
+ let content="";
+ if(data.heading)content+=`<h2>${escapeHTML(data.heading)}</h2>`;
+ if(data.paragraphs)content+=data.paragraphs.map(p=>`<p>${escapeHTML(p)}</p>`).join("");
+ if(data.list)content+=`<ul class="contents">${data.list.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul>`;
+ if(data.photos)content+=`<div class="photo-grid">${data.photos.map(p=>photoMarkup(p)).join("")}</div>`;
+ if(data.photo)content+=photoMarkup(data.photo,true).replace('<div class="photo-slot">','<div class="photo-slot screenshot-slot">');
+ if(data.envelope)content+=`<div class="envelope-wrap"><div class="envelope" role="button" tabindex="0" aria-label="Open hidden letter"><div class="flap"></div><span class="seal">♥</span></div><div class="hidden-letter">${escapeHTML(data.message)}</div><div class="hand">${escapeHTML(data.envelope)}</div></div>`;
+ if(data.hand)content+=`<div class="hand">${escapeHTML(data.hand)}</div>`;
+ if(data.signature)content+=`<div class="signature">${escapeHTML(BOOK.yourName)}</div>`;
+ return `<article class="page">${content}<div class="page-number">${num}</div></article>`;
+}
+function specialPage(k,chapter,index){
+ if(k==="dedication")return `<article class="page"><div class="center-page">${flower}<div class="eyebrow">A book for</div><h2>${escapeHTML(BOOK.herName)}</h2><hr class="rule"><p>${escapeHTML(BOOK.dedication)}</p><div class="hand">With love, ${escapeHTML(BOOK.yourName)}</div></div><div class="page-number">1</div></article>`;
+ if(k==="contents")return `<article class="page"><div class="eyebrow">Inside this little book</div><h2>Contents</h2><ol class="contents">${BOOK.chapters.map(c=>`<li>${escapeHTML(c.title)}</li>`).join("")}</ol>${flower}<div class="page-number">2</div></article>`;
+ if(k==="chapter")return `<article class="page"><div class="center-page">${flower}<div class="eyebrow">Chapter ${index+1}</div><h2>${escapeHTML(chapter.title)}</h2><hr class="rule"><div class="hand">${escapeHTML(chapter.subtitle)}</div></div><div class="page-number">${index+3}</div></article>`;
+ return `<article class="page"><div class="center-page">${flower}<div class="eyebrow">${BOOK.anniversary}</div><h2>To be continued…</h2><p>There are still pages we haven't written.</p></div></article>`;
+}
+function build(){
+ mobile=innerWidth<700;
+ const H=innerHeight-130,W=innerWidth;
+ const pw=mobile?Math.min(W-30,H*.70,390):Math.min(W*.43,H*.70,440);
+ document.documentElement.style.setProperty("--pw",pw+"px");
+ document.documentElement.style.setProperty("--ph",(pw*1.39)+"px");
+ book.className=(mobile?"mobile ":"")+(step===0?"closed":"");
+ const pages=[];
+ pages.push(specialPage("dedication"));
+ pages.push(specialPage("contents"));
+ BOOK.chapters.forEach((c,i)=>{
+   pages.push(specialPage("chapter",c,i));
+   c.pages.forEach(p=>pages.push(renderPage(p,pages.length+1)));
+ });
+ pages.push(specialPage("end"));
+ const cover=`<div class="face front cover"><div class="cover-inner"><div class="cover-kicker">${escapeHTML(BOOK.anniversary)}</div><h1>${BOOK.title}</h1><div class="ornament">❦</div><div class="cover-sub">${escapeHTML(BOOK.subtitle)}</div><div class="open-hint">Open your book</div></div></div>`;
+ const blank=`<div class="face back"><div class="page"><div class="center-page">${flower}</div></div></div>`;
+ const groups=[];
+ if(mobile){
+   groups.push([cover,""]);
+   pages.forEach(p=>groups.push([`<div class="face front">${p}</div>`,""]));
+ }else{
+   groups.push([cover,blank]);
+   for(let i=0;i<pages.length;i+=2){
+     const left=`<div class="face front">${pages[i]}</div>`;
+     const right=pages[i+1]?`<div class="face back">${pages[i+1]}</div>`:blank;
+     groups.push([left,right]);
+   }
+ }
+ leaves=groups.length;maxStep=leaves-1;
+ book.innerHTML=groups.map((g,i)=>`<div class="leaf" data-index="${i}" style="z-index:${groups.length-i}">${g[0]}${g[1]}</div>`).join("");
+ step=Math.min(step,maxStep);
+ update();
+}
+function update(){
+ [...book.children].forEach((leaf,i)=>{
+   const turned=i<step;
+   leaf.classList.toggle("turned",turned);
+   leaf.style.zIndex=turned?i:leaves-i;
+ });
+ book.classList.toggle("closed",step===0);
+ counter.textContent=step===0?"COVER":`${mobile?step:Math.min(step*2,BOOK.chapters.length*3+12)} / ${mobile?maxStep:BOOK.chapters.length*3+12}`;
+ progress.style.width=(step/maxStep*100)+"%";
+ prev.disabled=step===0;next.disabled=step===maxStep;
+ closing.classList.remove("visible");
+ if(step===maxStep){closing.textContent=BOOK.closing;setTimeout(()=>{if(step===maxStep)closing.classList.add("visible")},1700)}
+}
+function turn(dir){
+ const n=step+dir;if(n<0||n>maxStep)return;
+ const leaf=book.children[dir>0?step:n];
+ step=n;update();
+ if(leaf){leaf.classList.add("turning");setTimeout(()=>leaf.classList.remove("turning"),1050)}
+}
+next.addEventListener("click",()=>turn(1));prev.addEventListener("click",()=>turn(-1));
+book.addEventListener("click",e=>{
+ const env=e.target.closest(".envelope");
+ if(env){env.classList.toggle("open");env.nextElementSibling?.classList.toggle("show");return}
+ if(e.target.closest("button,a,input"))return;
+ if(step===0){turn(1);return}
+ const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+ if(mobile){turn(1)}else if(x>.78)turn(1);else if(x<.22)turn(-1);
+});
+book.addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("envelope")){e.preventDefault();e.target.click()}
+});
+let pointerStart=null,pointerMoved=false;
+book.addEventListener("pointerdown",e=>{pointerStart={x:e.clientX,y:e.clientY};pointerMoved=false});
+book.addEventListener("pointerup",e=>{
+ if(!pointerStart)return;
+ const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.15){pointerMoved=true;turn(dx<0?1:-1)}
+ pointerStart=null;
+});
+document.addEventListener("keydown",e=>{
+ if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();turn(1)}
+ if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();turn(-1)}
+});
+addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(build,180)});
+
+/* Optional music: user must press play; no autoplay. */
+const audio=new Audio();audio.loop=true;audio.volume=.55;
+const musicButton=document.querySelector("#music"),volume=document.querySelector("#volume");
+if(BOOK.musicFile)audio.src=BOOK.musicFile;else{musicButton.style.opacity=".45";musicButton.title="Add a music file in BOOK.musicFile"}
+musicButton.addEventListener("click",async()=>{
+ if(!BOOK.musicFile)return;
+ if(audio.paused){try{await audio.play();musicButton.textContent="Ⅱ";musicButton.setAttribute("aria-label","Pause music")}catch(err){musicButton.title="Unable to play this audio file"}}
+ else{audio.pause();musicButton.textContent="♪";musicButton.setAttribute("aria-label","Play music")}
+});
+volume.addEventListener("input",()=>audio.volume=Number(volume.value));
+build();
+</script>
+</body>
+</html>
